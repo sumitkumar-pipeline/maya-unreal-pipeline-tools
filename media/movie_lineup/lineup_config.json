@@ -1,0 +1,24 @@
+{
+  "_comment": "KAI Movie Studio - lineup tool config. Edit paths here; nothing else needs touching.",
+  "presets": {
+    "playblast": {
+      "root": "D:/TTB/scenes/EP03/Animation/Approved",
+      "name_pattern": "anim",
+      "label": "EP03 animation playblasts (Approved)"
+    },
+    "render": {
+      "root": "X:/TTB/EP03/For_Post/MOV/HD",
+      "name_pattern": "render",
+      "label": "EP03 Unreal colour renders (For_Post MOV HD)"
+    }
+  },
+  "out_dir": "D:/TTB/scenes/EP03/Lineups",
+  "conform": { "width": 1920, "height": 1080, "fps": 24 },
+  "video_exts": [".mov", ".mp4", ".mxf", ".avi", ".mkv", ".m4v"],
+  "ignore_name_regex": ["-\\s*copy", "\\bcopy\\b", "\\(\\d+\\)"],
+  "expected_shots": { "first": 1, "last": 159 },
+  "default_preset": "playblast",
+  "crf": 18,
+  "preset": "veryfast",
+  "probe_cache": "D:/TTB/TOOLS/ka_lineup/.probe_cache.json"
+}

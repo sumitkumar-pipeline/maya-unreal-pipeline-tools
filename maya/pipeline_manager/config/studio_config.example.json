@@ -1,0 +1,12 @@
+{
+  "pipeline_root": "D:\\TTB\\TOOLS\\maya_pipeline",
+  "network_root": "\\\\Kai-worker01\\ttb\\TTB\\TOOLS\\maya_pipeline",
+  "maya": {
+    "mayapy": "C:\\Program Files\\Autodesk\\Maya2022\\bin\\mayapy.exe",
+    "export_script": "D:\\TTB\\TOOLS\\maya_pipeline\\maya\\batch_export_selection_sets_with_camera.py",
+    "shots_root": "D:\\TTB\\scenes\\EP03\\Animation\\Approved",
+    "cache_root": "D:\\TTB\\scenes\\EP03\\cache",
+    "pattern": "*.ma",
+    "log_folder": "D:\\TTB\\TOOLS\\maya_pipeline\\logs"
+  }
+}

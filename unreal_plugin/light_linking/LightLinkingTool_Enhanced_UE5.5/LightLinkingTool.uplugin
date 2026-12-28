@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 2,
+  "VersionName": "2.0",
+  "FriendlyName": "Light Linking Tool",
+  "Description": "Shot actor browser, light linking profiles, and Lighting Channel assignment helpers.",
+  "Category": "Editor",
+  "CreatedBy": "Kechua Animation",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "LightLinkingTool",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
