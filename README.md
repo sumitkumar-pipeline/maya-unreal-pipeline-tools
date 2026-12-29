@@ -2,7 +2,7 @@
 
 Production toolset for an episodic CG series: **Maya (animation) → Alembic/FBX → Unreal Engine (set, lighting, final render)**. Built and maintained by me, **Sumit Kumar** — pipeline TD / technical artist, 15+ years in animation and VFX.
 
-Nine tools, ~12,000 lines of Python plus one C++ Unreal Editor plugin. In daily production use at **Kechua Animation** on *Tik Tik Boom Adventures* (13 × 11-minute episodes). Alembic cache export runs unattended overnight across ~200-shot batches.
+Ten tools — about 10,500 lines of Python plus a 950-line C++ Unreal Editor plugin. In daily production use at **Kechua Animation** on *Tik Tik Boom Adventures* (13 × 11-minute episodes). Alembic cache export runs unattended overnight across ~200-shot batches.
 
 This repository is the public proof-of-work for that toolset. Everything here is code I designed, wrote and shipped.
 
@@ -49,6 +49,28 @@ This repository is the public proof-of-work for that toolset. Everything here is
 | [`movie_render`](unreal/movie_render/) | Unreal 5.x + Windows | Python | Movie Render Queue runner: MOV (ProRes) / EXR / PNG, single shot or batch, with machine diagnostics and pre-flight checks. |
 | [`light_linking`](unreal_plugin/light_linking/) | Unreal 5.5 editor plugin | **C++ / Slate** | Per-object light linking with a real editor panel — full plugin: `.uplugin`, `Build.cs`, Slate widget. |
 | [`movie_lineup`](media/movie_lineup/) | Standalone | Python (stdlib) | Scans a production folder, resolves shot order and versions, reports what's missing, and welds the shots into one lineup movie via FFmpeg with a JSON/CSV manifest. |
+
+---
+
+## What it looks like
+
+Real production runs on episode 4 of the series — not mock-ups, not sample data.
+
+**1 — Maya cache export.** 68 approved shot files picked up, every path validated, verification MOV on. `Dry Run` exists because a bad batch run costs an overnight cycle, not a minute.
+
+![Kechua Pipeline Manager — Maya cache export module](docs/images/01_maya_cache_export_ui.png)
+
+**2 — Unreal shot build.** 216 manifests detected. The `First test: limit to 3 shots` guard and the per-shot timeout are there because Unreal editor Python can hang on a bad cache, and one hung shot must not take a 200-shot batch with it.
+
+![Kechua Pipeline Manager — Unreal shot build module](docs/images/02_unreal_shot_build_ui.png)
+
+**3 — Movie render.** The same 216 manifests, of which **197 are built and renderable** — the tool tells you what is missing rather than failing on it mid-batch. Format and quality preset are per-episode, so a review pass and a final pass are the same tool.
+
+![Kechua Pipeline Manager — Movie Render module](docs/images/03_movie_render_ui.png)
+
+**4 — Light-linking panel (C++ plugin).** 20 renderable shot actors and 1 level light in the open level; per-actor channel assignment, saved as a named shot profile so a lighting setup can be restored and re-applied without re-clicking twenty actors.
+
+![Unreal Engine — Shot Light Linking Tool panel](docs/images/04_light_linking_panel.png)
 
 ---
 
